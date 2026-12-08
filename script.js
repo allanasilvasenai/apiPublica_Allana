@@ -6,7 +6,7 @@ const resultado = document.getElementById("resultado");
 const diasSemana = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 
 function formatarData(dataTexto) {
-    const partes = dataTexto.split("-");
+    const partes = dataTexto.split("-"); //separa os numeros com o tracinho
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
@@ -17,7 +17,7 @@ function diaDaSemana(dataTexto) {
 }
 
 function buscarFeriados(ano) {
-    const url = `https://brasilapi.com.br/api/feriados/v1/${ano}`;
+    const url = `https://brasilapi.com.br/api/feriados/v1/${ano}`; //link q peguei os feriados
     return fetch(url).then(response => response.json());
 }
 
@@ -32,7 +32,7 @@ btnlistar.addEventListener("click", event => {
 
     buscarFeriados(valorAno)
         .then(feriados => {
-            //se o ano for inválido, a api nao faz uma lista
+            //se o ano for invalido, a api nao faz uma lista
             if (!Array.isArray(feriados)) {
                 alert("Ano inválido ! Tente algo de 1900 à 2199.");
                 resultado.textContent = "";
@@ -41,7 +41,7 @@ btnlistar.addEventListener("click", event => {
 
             resultado.innerHTML = ""; //limpa o que foi feito
 
-            //forEach repete o código para cada feriado da lista
+            //forEach repete o codigo p cada feriado da lista
             feriados.forEach(feriado => {
                 const linha = document.createElement("p"); //paragrafo novo
                 linha.textContent = `${formatarData(feriado.date)} (${diaDaSemana(feriado.date)}) - ${feriado.name}`;
