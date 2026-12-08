@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feriados Nacionais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Feriados Nacionais - De 1900 à 2199</h1>
+        <form id="feriadosForm">
+            <div>
+                <label for="anoInput">Digite o ano:</label>
+                <input type="text" id="anoInput" placeholder="Ex: 2010">
+                <button type="submit" id="btnlistar">Listar</button>
+            </div>
+            <div>
+                <label for="dataInput">Ou escolha uma data:</label>
+                <input type="date" id="dataInput">
+                <button type="button" id="btnverificar">Verificar</button>
+            </div>
+
+            <div id="resultado"></div>
+            <div id="botoes">
+                <button type="button" id="btnlimpar">Limpar</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
